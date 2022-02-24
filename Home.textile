@@ -1,0 +1,45 @@
+= Abstract =
+ブログ記事やウェブページの通常のステータスにおいて、副ステータスを使えるようにします。副ステータスは、プラグイン設定で自由に定義することができます。
+Allow you any sub-status on the usual status of entry and webpage. Your sub-states can be defined freely in plugin settings.
+
+
+
+= Specifications =
+
+== サブ ステータスの編集・追加・削除について ==
+プラグイン設定において、ユーザは任意のサブ ステータスを記述・定義できますが、既存のサブ ステータスを削除する以外の編集は安全に行えます。サブ ステータス付きで保存されたブログ記事/ウェブページは、大まかに言ってサブ ステータスの文字列そのもの(実際はハッシュ値)を保持しているため、プラグイン設定において、サブ ステータスの文字列の行番号(順番)が変わっても追随できます。しかし、文字列が削除されたり変更された場合には、それを追随できません。その場合でも、サブ ステータスが、MovableType の公開・非公開・日時公開ステータスについて何か手を入れていることはありませんので、例えば非公開ステータスのブログ記事は非公開のままです。
+
+
+
+= Template Tag Referrence =
+
+ == <mt:EntrySubStatus> functional tag == #tag-entrysubstatus
+現在のコンテクストが示すブログ記事またはウェブページの副ステータスを出力する変数タグです。
+The functional tag which output the sub-status of the current context's entry or webpage.
+
+ `hashed`::
+0 以外の値を指定すると、副ステータスを示す文字列ではなく、替わりにハッシュ値を出力します。
+By giving except 0 to parameter, this tag will output the hashed value instead of readable string.
+
+   === Sample Codes ===
+{{{
+<$mt:EntrySubStatus$>
+ユーザ指定の副ステータス
+<$mt:EntrySubStatus hashed="1"$>
+wr6b5DcAUchUPa7MjPSGG0SSygk=
+}}}
+
+
+
+= Other Informations =
+ - Designed for : [milestone:MT5.x MT5]
+ - Work on : [milestone:MT5.x MT5]
+ - Database Upgrading : Yes
+   - MT::Entry
+     - sub_status
+ - Plugin Configurations : Yes
+
+
+
+= Related Links =
+ - [http://www.magicvox.net/archive/2013/07221308/ 公開ステータスをより細かく設定できる MovableType プラグイン:EntrySubStatus - Open MagicVox.net]
